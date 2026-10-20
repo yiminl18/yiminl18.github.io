@@ -60,18 +60,9 @@
         paras = [escapeHtml(me.description)];
       else paras = [];
     }
-    if (me.recruiting) {
-      var box = document.createElement("div");
-      box.className = "recruiting-box";
-      var span = document.createElement("em");
-      span.innerHTML = "<strong>" + escapeHtml(me.recruiting) + "</strong>";
-      box.appendChild(span);
-      root.appendChild(box);
-    }
-
-    paras.forEach(function (html) {
+    paras.forEach(function (html, i) {
       var p = document.createElement("p");
-      p.innerHTML = html;
+      p.innerHTML = i === 0 && me.recruiting ? html + " " + me.recruiting : html;
       root.appendChild(p);
     });
 
