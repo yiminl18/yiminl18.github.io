@@ -178,6 +178,11 @@ a:focus {
   color: var(--text-heading);
 }
 
+.sidebar__section-title--no-caps {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .sidebar__section-title:first-of-type {
   margin-top: 0;
 }

@@ -47,6 +47,21 @@
       li.appendChild(al);
       contactUl.appendChild(li);
     });
+    if (me.office) {
+      var liOffice = document.createElement("li");
+      liOffice.textContent = "Office: " + me.office;
+      contactUl.appendChild(liOffice);
+    }
+
+    var studentsUl = document.getElementById("me-students");
+    if (studentsUl) {
+      studentsUl.innerHTML = "";
+      (me.phd_postdoc || []).forEach(function (name) {
+        var liS = document.createElement("li");
+        liS.textContent = name;
+        studentsUl.appendChild(liS);
+      });
+    }
   }
 
   function fillAbout(me) {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yiming Lin</title>
-  <link rel="stylesheet" href="css/main.css?v=20">
+  <link rel="stylesheet" href="css/main.css?v=21">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQ97MB77VT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -21,7 +21,7 @@
         <ul class="site-nav">
           <li><a href="index.html" class="is-active">Home</a></li>
           <li><a href="publications.html">Publications</a></li>
-          <li><a href="people.html">People</a></li>
+          <!-- People page hidden for now: <li><a href="people.html">People</a></li> -->
           <li><a href="services.html">Services</a></li>
         </ul>
       </nav>
@@ -37,6 +37,8 @@
 
       <h3 class="sidebar__section-title">Contact</h3>
       <ul id="me-contact"></ul>
+      <h3 class="sidebar__section-title sidebar__section-title--no-caps">PhD and Postdoc</h3>
+      <ul id="me-students"></ul>
     </aside>
 
     <main class="main">
@@ -53,12 +55,13 @@
         <a class="preview-section__viewall" href="publications.html">View all publications →</a>
       </div>
 
-      <!-- People Preview -->
+      <!-- People Preview (hidden for now)
       <div id="preview-people" class="preview-section" aria-label="People preview">
         <h2 class="preview-section__title"><a href="people.html">People</a></h2>
         <div id="preview-people-content"></div>
         <a class="preview-section__viewall" href="people.html">View people page →</a>
       </div>
+      -->
 
       <!-- Services Preview -->
       <div id="preview-services" class="preview-section" aria-label="Services preview">
@@ -79,6 +82,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="js/me.js?v=9"></script>
+  <script src="js/me.js?v=11"></script>
 </body>
 </html>
