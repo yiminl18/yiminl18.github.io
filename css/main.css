@@ -148,6 +148,10 @@ a:focus {
   line-height: 1.45;
 }
 
+.sidebar__role-org {
+  color: var(--text);
+}
+
 .sidebar__role-incoming {
   margin: 0 0 1rem;
   font-size: 0.88rem;

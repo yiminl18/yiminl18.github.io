@@ -1,8 +1,5 @@
 [
-    { "year": 2025, "conference": "SIGMOD", "role": "Reviewer" },
-    { "year": 2026, "conference": "SIGMOD", "role": "Reviewer, Session Chair" },
-    { "year": 2027, "conference": "SIGMOD", "role": "Reviewer" },
-    { "year": 2024, "conference": "ICDE", "role": "Reviewer" },
-    { "year": 2026, "conference": "VLDB", "role": "Reviewer, Session Chair" },
-    { "year": 2027, "conference": "VLDB", "role": "Reviewer" }
-  ]
+  { "conference": "SIGMOD", "roles": [{ "title": "Program Committee", "years": "2025–2028" }, { "title": "Session Chair", "years": "2026" }] },
+  { "conference": "VLDB", "roles": [{ "title": "Program Committee", "years": "2026–2027" }, { "title": "Session Chair", "years": "2026" }] },
+  { "conference": "DASFAA", "roles": [{ "title": "Area Chair (Meta-Reviewer)", "years": "2027" }] }
+]

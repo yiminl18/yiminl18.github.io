@@ -15,7 +15,18 @@
     var nameEl = document.getElementById("me-name");
     if (nameEl && me.name) nameEl.textContent = me.name;
     var roleEl = document.getElementById("me-role");
-    if (roleEl && me.role != null) roleEl.textContent = me.role;
+    if (roleEl && me.role != null) {
+      // Title stays in link color; the institution after the first comma is plain text.
+      var role = String(me.role);
+      var cut = role.indexOf(", ");
+      roleEl.textContent = cut === -1 ? role : role.slice(0, cut + 1) + " ";
+      if (cut !== -1) {
+        var org = document.createElement("span");
+        org.className = "sidebar__role-org";
+        org.textContent = role.slice(cut + 2);
+        roleEl.appendChild(org);
+      }
+    }
     var incomingEl = document.getElementById("me-role-incoming");
     if (incomingEl && me.role_incoming) incomingEl.textContent = me.role_incoming;
 
@@ -181,12 +192,11 @@
   function buildServiceLI(item) {
     var li = document.createElement("li");
     var conf = escapeHtml(item.conference != null ? String(item.conference) : "");
-    var year = item.year != null ? String(item.year) : "";
-    var role = escapeHtml(item.role != null ? String(item.role) : "");
-    li.innerHTML =
-      "<strong>" + conf + "</strong>" +
-      (year ? " (" + escapeHtml(year) + ")" : "") +
-      (role ? " — " + role : "");
+    var roles = (item.roles || []).map(function (r) {
+      return "<strong>" + escapeHtml(String(r.title || "")) + "</strong>" +
+        (r.years ? " " + escapeHtml(String(r.years)) : "");
+    });
+    li.innerHTML = conf + (roles.length ? ": " + roles.join("; ") : "");
     return li;
   }
 
@@ -230,24 +240,37 @@
       peopleDiv.appendChild(p);
     }
 
-    // ── Services preview: all PC items, sorted newest first ──────────────────
+    // ── Services preview: all items, in data order ──────────────────
     try {
       var svcRes = await fetch("data/service.json", { cache: "no-cache" });
       if (svcRes.ok) {
         var items = await svcRes.json();
         if (Array.isArray(items)) {
-          items.sort(function (a, b) {
-            var ya = a.year != null ? Number(a.year) : 0;
-            var yb = b.year != null ? Number(b.year) : 0;
-            if (yb !== ya) return yb - ya;
-            return (a.conference || "").localeCompare(b.conference || "");
-          });
           var svcList = document.getElementById("preview-service-list");
           if (svcList) {
             items.forEach(function (item) {
               svcList.appendChild(buildServiceLI(item));
             });
           }
+        }
+      }
+    } catch (e) { /* fail silently */ }
+
+    // ── Courses preview: all items, in data order ────────────────────────────
+    try {
+      var crsRes = await fetch("data/courses.json", { cache: "no-cache" });
+      if (crsRes.ok) {
+        var courses = await crsRes.json();
+        var crsList = document.getElementById("preview-course-list");
+        if (Array.isArray(courses) && crsList) {
+          courses.forEach(function (c) {
+            var li = document.createElement("li");
+            var name = escapeHtml(c.title != null ? String(c.title) : "") +
+              (c.code ? " (" + escapeHtml(String(c.code)) + ")" : "");
+            var term = escapeHtml(c.term != null ? String(c.term) : "");
+            li.innerHTML = name + (term ? ", " + term : "");
+            crsList.appendChild(li);
+          });
         }
       }
     } catch (e) { /* fail silently */ }
@@ -275,9 +298,10 @@
     var sectionNavMap = {
       "preview-publications": "publications.html",
       "preview-people":       "people.html",
-      "preview-services":     "services.html"
+      "preview-services":     "services.html",
+      "preview-courses":      "services.html"
     };
-    var sectionOrder = ["preview-publications", "preview-people", "preview-services"];
+    var sectionOrder = ["preview-publications", "preview-people", "preview-services", "preview-courses"];
     var navLinks = document.querySelectorAll(".site-nav a");
     var visible = {};
 
