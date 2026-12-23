@@ -6,6 +6,17 @@
     return div.innerHTML;
   }
 
+  function fillNames(id, names) {
+    var ul = document.getElementById(id);
+    if (!ul) return;
+    ul.innerHTML = "";
+    (names || []).forEach(function (name) {
+      var li = document.createElement("li");
+      li.textContent = name;
+      ul.appendChild(li);
+    });
+  }
+
   function fillSidebar(me) {
     var photo = document.getElementById("me-photo");
     if (photo) {
@@ -64,15 +75,8 @@
       contactUl.appendChild(liOffice);
     }
 
-    var studentsUl = document.getElementById("me-students");
-    if (studentsUl) {
-      studentsUl.innerHTML = "";
-      (me.phd_postdoc || []).forEach(function (name) {
-        var liS = document.createElement("li");
-        liS.textContent = name;
-        studentsUl.appendChild(liS);
-      });
-    }
+    fillNames("me-students", me.phd_postdoc);
+    fillNames("me-interns", me.interns);
   }
 
   function fillAbout(me) {
