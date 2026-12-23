@@ -1,5 +1,5 @@
 [
   { "conference": "SIGMOD", "roles": [{ "title": "Program Committee", "years": "2025–2028" }, { "title": "Session Chair", "years": "2026" }] },
-  { "conference": "VLDB", "roles": [{ "title": "Program Committee", "years": "2026–2027" }, { "title": "Session Chair", "years": "2026" }] },
+  { "conference": "VLDB", "roles": [{ "title": "Program Committee", "years": "2026–2028" }, { "title": "Session Chair", "years": "2026" }] },
   { "conference": "DASFAA", "roles": [{ "title": "Area Chair (Meta-Reviewer)", "years": "2027" }] }
 ]
